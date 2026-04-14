@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIE Global — L'Empire qui Travaille Pour Vous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:        #D4AF37;
+  --gold-bright: #FFD700;
+  --gold-pale:   #F5E6A3;
+  --gold-dim:    #7A6010;
+  --obsidian:    #050305;
+  --ink:         #0C080C;
+  --surface:     #130C13;
+  --surface2:    #1D121D;
+  --surface3:    #251825;
+  --crimson:     #8B0000;
+  --crimson2:    #6B0000;
+  --emerald:     #00C957;
+  --text:        #F2E8E2;
+  --text-muted:  #8A7870;
+  --text-faint:  #4A3838;
+  --white:       #FFFFFF;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ═══ CUSTOM CURSOR ═══ */
+.cursor {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 10000;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-bright);
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+  position: absolute;
+}
+.cursor-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  position: absolute;
+}
+
+/* ═══ NOISE TEXTURE ═══ */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+/* ═══ NAV ═══ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(5,3,5,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,175,55,0.08);
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(5,3,5,0.97);
+  border-bottom-color: rgba(212,175,55,0.18);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold); font-family: 'Outfit', sans-serif;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 10px 24px; border-radius: 0; cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--obsidian); }
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+}
+
+/* ═══ HERO ═══ */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+  padding: 120px 24px 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(139,0,0,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 80% 80%, rgba(212,175,55,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 20% 70%, rgba(139,0,0,0.08) 0%, transparent 50%),
+    var(--obsidian);
+}
+
+/* Animated grid lines */
+.hero-grid {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0.04;
+}
+.hero-grid svg { width: 100%; height: 100%; }
+
+/* Floating orbs */
+.orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  filter: blur(80px);
+}
+.orb-1 { width: 500px; height: 500px; background: rgba(139,0,0,0.2); top: -100px; left: -100px; animation: drift1 12s ease-in-out infinite; }
+.orb-2 { width: 400px; height: 400px; background: rgba(212,175,55,0.08); bottom: -100px; right: -100px; animation: drift2 15s ease-in-out infinite; }
+.orb-3 { width: 300px; height: 300px; background: rgba(139,0,0,0.12); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: drift3 8s ease-in-out infinite; }
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-60px)} }
+@keyframes drift3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.3)} }
+
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+.hero-overline {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 32px;
+  opacity: 0; animation: slideUp 0.8s 0.3s forwards;
+}
+.hero-overline::before, .hero-overline::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  width: 40px;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 10vw, 110px);
+  font-weight: 900; line-height: 0.92;
+  letter-spacing: -2px; margin-bottom: 16px;
+  opacity: 0; animation: slideUp 0.9s 0.5s forwards;
+}
+.hero-headline .line-1 { display: block; color: var(--text); }
+.hero-headline .line-2 { display: block; color: var(--gold); font-style: italic; }
+.hero-headline .line-3 { display: block; color: var(--text-muted); font-size: 60%; font-weight: 400; letter-spacing: 0; margin-top: 12px; }
+
+.hero-sub {
+  font-size: clamp(15px, 2vw, 19px); font-weight: 300;
+  color: var(--text-muted); line-height: 1.8;
+  max-width: 600px; margin: 0 auto 48px;
+  opacity: 0; animation: slideUp 0.9s 0.7s forwards;
+}
+.hero-sub strong { color: var(--gold-pale); font-weight: 500; }
+
+.hero-actions {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: slideUp 0.9s 0.9s forwards;
+}
+
+.btn-empire {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--gold) 0%, #B8960C 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  color: var(--obsidian); font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 18px 44px; border: none; border-radius: 0;
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: background-position 0.5s, box-shadow 0.3s, transform 0.2s;
+  box-shadow: 0 4px 30px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-empire:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 50px rgba(212,175,55,0.55);
+}
+.btn-empire::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+.btn-empire:hover::after { left: 140%; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(212,175,55,0.35);
+  color: var(--gold); font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  padding: 18px 40px; border-radius: 0;
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: all 0.35s;
+}
+.btn-ghost:hover { background: rgba(212,175,55,0.08); border-color: var(--gold); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeIn 1s 1.5s forwards;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+.scroll-text { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-faint); }
+
+@keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.1)} }
+
+/* ═══ LIVE WEALTH TICKER ═══ */
+.wealth-ticker {
+  background: var(--surface);
+  border-top: 1px solid rgba(212,175,55,0.12);
+  border-bottom: 1px solid rgba(212,175,55,0.12);
+  padding: 0; overflow: hidden; position: relative;
+}
+.wealth-ticker::before, .wealth-ticker::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2;
+}
+.wealth-ticker::before { left: 0; background: linear-gradient(90deg, var(--surface), transparent); }
+.wealth-ticker::after { right: 0; background: linear-gradient(-90deg, var(--surface), transparent); }
+
+.ticker-row {
+  display: flex; padding: 14px 0;
+  border-bottom: 1px solid rgba(212,175,55,0.06);
+}
+.ticker-row:last-child { border-bottom: none; }
+
+.ticker-scroll {
+  display: flex; gap: 0;
+  animation: tickScroll 25s linear infinite;
+  white-space: nowrap;
+}
+.ticker-scroll-rev {
+  animation: tickScrollRev 30s linear infinite;
+}
+
+@keyframes tickScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes tickScrollRev { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+
+.tick-item {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 0 40px; font-size: 12px; letter-spacing: 0.5px;
+}
+.tick-item .tick-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+.tick-item .tick-dot.red { background: #FF4444; }
+.tick-item .tick-dot.gold { background: var(--gold); }
+.tick-name { color: var(--text-muted); }
+.tick-val { color: var(--gold); font-weight: 600; }
+.tick-change { color: var(--emerald); font-size: 11px; }
+.tick-change.neg { color: #FF4444; }
+
+/* ═══ EMPIRE STATS ═══ */
+#empire-stats {
+  padding: 120px 48px;
+  max-width: 1200px; margin: 0 auto;
+}
+.stats-headline {
+  text-align: center; margin-bottom: 80px;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+}
+@media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+
+.stat-block {
+  padding: 48px 32px; text-align: center;
+  background: var(--surface);
+  border: 1px solid rgba(212,175,55,0.06);
+  position: relative; overflow: hidden;
+  transition: all 0.4s;
+}
+.stat-block:hover {
+  background: var(--surface2);
+  border-color: rgba(212,175,55,0.25);
+}
+.stat-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.stat-block:hover::before { transform: scaleX(1); }
+.stat-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 64px); font-weight: 900;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-unit { font-size: 20px; color: var(--gold-dim); }
+.stat-desc { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-faint); margin-top: 8px; }
+.stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+/* ═══ SECTION SHARED ═══ */
+.section-label {
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; display: block;
+}
+.section-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 20px;
+}
+.section-p {
+  font-size: 16px; line-height: 1.85; color: var(--text-muted);
+  max-width: 560px;
+}
+.divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--crimson));
+  margin: 24px 0;
+}
+
+/* ═══ HOW IT WORKS ═══ */
+#how-it-works {
+  padding: 120px 48px;
+  background: var(--surface);
+  border-top: 1px solid rgba(212,175,55,0.08);
+  border-bottom: 1px solid rgba(212,175,55,0.08);
+}
+.hiw-inner { max-width: 1200px; margin: 0 auto; }
+.hiw-header { text-align: center; margin-bottom: 80px; }
+.hiw-header .section-p { margin: 0 auto; }
+
+.hiw-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  position: relative;
+}
+@media (max-width: 768px) { .hiw-steps { grid-template-columns: 1fr; } }
+
+.hiw-step {
+  padding: 56px 40px; background: var(--surface2);
+  border: 1px solid rgba(212,175,55,0.06);
+  position: relative; overflow: hidden;
+  transition: all 0.5s;
+}
+.hiw-step:hover { background: var(--surface3); border-color: rgba(212,175,55,0.2); }
+.hiw-step::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  transform: scaleX(0); transition: transform 0.4s;
+  transform-origin: left;
+}
+.hiw-step:hover::after { transform: scaleX(1); }
+
+.step-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 100px; font-weight: 900;
+  color: rgba(212,175,55,0.06); line-height: 1;
+  position: absolute; right: 20px; top: 10px;
+  user-select: none;
+}
+.step-icon { font-size: 40px; margin-bottom: 24px; display: block; }
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--text); margin-bottom: 16px;
+}
+.step-desc { font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+.step-earn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 24px; padding: 8px 16px;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.2);
+  font-size: 12px; color: var(--gold); letter-spacing: 1px;
+}
+
+/* ═══ REVENUE STREAMS ═══ */
+#revenue {
+  padding: 120px 48px;
+  max-width: 1200px; margin: 0 auto;
+}
+.rev-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end;
+  margin-bottom: 80px;
+}
+@media (max-width: 768px) { .rev-header { grid-template-columns: 1fr; gap: 32px; } }
+
+.rev-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-style: italic; color: var(--text-muted);
+  text-align: right; line-height: 1.6;
+}
+@media (max-width: 768px) { .rev-tagline { text-align: left; } }
+
+.rev-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+@media (max-width: 900px) { .rev-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .rev-grid { grid-template-columns: 1fr; } }
+
+.rev-card {
+  background: var(--surface); border: 1px solid rgba(212,175,55,0.06);
+  padding: 44px 32px; position: relative; overflow: hidden;
+  cursor: pointer; transition: all 0.4s; text-decoration: none;
+  display: block;
+}
+.rev-card:hover { background: var(--surface2); border-color: rgba(212,175,55,0.25); }
+.rev-card::before {
+  content: attr(data-num);
+  font-family: 'Playfair Display', serif;
+  font-size: 80px; font-weight: 900;
+  color: rgba(212,175,55,0.04);
+  position: absolute; top: -10px; right: 12px;
+  user-select: none; line-height: 1;
+}
+.rev-card-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+.rev-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--text);
+  margin-bottom: 12px;
+}
+.rev-card-desc { font-size: 13px; line-height: 1.75; color: var(--text-muted); margin-bottom: 24px; }
+.rev-commission {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold); display: flex; align-items: center; gap: 8px;
+}
+.rev-commission::before {
+  content: ''; width: 20px; height: 1px; background: var(--gold);
+}
+
+/* ═══ AI MONEY BRAIN ═══ */
+#ai-brain {
+  padding: 120px 48px;
+  background: var(--surface);
+  border-top: 1px solid rgba(212,175,55,0.08);
+}
+.ai-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+@media (max-width: 900px) { .ai-inner { grid-template-columns: 1fr; gap: 48px; } }
+
+.ai-visual {
+  position: relative; aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  max-width: 460px;
+}
+
+/* Animated rings */
+.ai-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(212,175,55,0.15);
+}
+.ai-ring-1 { inset: 0; animation: rotate1 20s linear infinite; }
+.ai-ring-2 { inset: 10%; border-color: rgba(139,0,0,0.2); animation: rotate1 15s linear infinite reverse; }
+.ai-ring-3 { inset: 20%; animation: rotate1 25s linear infinite; }
+
+.ai-ring-1::before, .ai-ring-2::before, .ai-ring-3::before {
+  content: ''; position: absolute; width: 8px; height: 8px;
+  border-radius: 50%; top: -4px; left: 50%;
+}
+.ai-ring-1::before { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.ai-ring-2::before { background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+.ai-ring-3::before { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+
+@keyframes rotate1 { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+.ai-center {
+  position: relative; z-index: 2;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, var(--surface3), var(--ink));
+  border: 1px solid rgba(212,175,55,0.3);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 60px rgba(212,175,55,0.15), 0 0 120px rgba(139,0,0,0.1);
+}
+.ai-center-emoji { font-size: 48px; }
+.ai-center-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-top: 8px;
+}
+
+/* Orbiting labels */
+.ai-orbit-label {
+  position: absolute; background: var(--surface2);
+  border: 1px solid rgba(212,175,55,0.2);
+  padding: 6px 12px; font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ai-chat { max-width: 520px; }
+.chat-window {
+  background: var(--surface2); border: 1px solid rgba(212,175,55,0.12);
+  border-radius: 0; overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+}
+.chat-top {
+  background: linear-gradient(90deg, rgba(139,0,0,0.4), rgba(50,0,0,0.6));
+  padding: 16px 24px; display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+}
+.chat-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: 16px; color: var(--obsidian);
+}
+.chat-name-txt { font-size: 14px; font-weight: 600; }
+.chat-online { font-size: 11px; color: var(--emerald); }
+.chat-status-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+  animation: onlinePulse 2s infinite;
+  margin-left: auto; flex-shrink: 0;
+}
+@keyframes onlinePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.chat-body { padding: 24px; min-height: 320px; display: flex; flex-direction: column; gap: 14px; }
+.cmsg {
+  max-width: 82%; padding: 13px 16px;
+  font-size: 14px; line-height: 1.65;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.cmsg.vis { opacity: 1; transform: translateY(0); }
+.cmsg.ai-msg {
+  background: rgba(139,0,0,0.2); border: 1px solid rgba(212,175,55,0.1);
+  align-self: flex-start; border-bottom-left-radius: 0;
+}
+.cmsg.usr-msg {
+  background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.2);
+  align-self: flex-end; text-align: right; color: var(--gold-pale);
+  border-bottom-right-radius: 0;
+}
+.typing { display: flex; gap: 5px; align-items: center; padding: 14px 18px;
+  background: rgba(139,0,0,0.15); border: 1px solid rgba(212,175,55,0.08);
+  align-self: flex-start; width: 60px; opacity: 0; transition: opacity 0.3s; }
+.typing.vis { opacity: 1; }
+.typing span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+  animation: typeDot 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typeDot { 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-5px);opacity:1} }
+
+.chat-foot {
+  padding: 14px 18px; border-top: 1px solid rgba(212,175,55,0.08);
+  display: flex; gap: 10px; background: rgba(0,0,0,0.25);
+}
+.chat-in {
+  flex: 1; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.15); padding: 10px 14px;
+  color: var(--text); font-family: 'Outfit', sans-serif; font-size: 13px;
+  outline: none; border-radius: 0; transition: border-color 0.3s;
+}
+.chat-in:focus { border-color: rgba(212,175,55,0.4); }
+.chat-in::placeholder { color: var(--text-faint); }
+.chat-send {
+  background: var(--gold); border: none; padding: 10px 20px;
+  color: var(--obsidian); font-weight: 700; font-size: 12px;
+  letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.chat-send:hover { background: var(--gold-bright); }
+
+/* ═══ INCOME CALCULATOR ═══ */
+#calculator {
+  padding: 120px 48px;
+  max-width: 1000px; margin: 0 auto; text-align: center;
+}
+.calc-container {
+  background: var(--surface); border: 1px solid rgba(212,175,55,0.12);
+  padding: 64px; margin-top: 64px;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+  position: relative; overflow: hidden;
+}
+.calc-container::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson));
+}
+@media (max-width: 600px) { .calc-container { padding: 32px 20px; } }
+
+.calc-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+@media (max-width: 600px) { .calc-input-row { grid-template-columns: 1fr; } }
+
+.calc-field label {
+  display: block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 16px;
+}
+.calc-slider-wrap { position: relative; }
+.empire-slider {
+  width: 100%; -webkit-appearance: none; height: 2px;
+  background: rgba(255,255,255,0.08); outline: none; cursor: pointer;
+}
+.empire-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold); cursor: pointer;
+  box-shadow: 0 0 16px rgba(212,175,55,0.6);
+  border: 2px solid var(--obsidian);
+  transition: transform 0.2s;
+}
+.empire-slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
+.slider-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 900; color: var(--gold);
+  line-height: 1; margin-top: 12px;
+}
+.slider-label { font-size: 11px; color: var(--text-faint); margin-top: 4px; letter-spacing: 1px; }
+
+.calc-result-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 40px;
+}
+@media (max-width: 500px) { .calc-result-grid { grid-template-columns: 1fr; } }
+
+.result-box {
+  padding: 32px 20px; background: var(--surface2);
+  border: 1px solid rgba(212,175,55,0.08); text-align: center;
+  transition: all 0.3s;
+}
+.result-box.featured {
+  background: linear-gradient(135deg, rgba(139,0,0,0.3), rgba(50,0,0,0.5));
+  border-color: rgba(212,175,55,0.25);
+}
+.result-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 44px); font-weight: 900; color: var(--gold);
+  line-height: 1; margin-bottom: 8px;
+}
+.result-box.featured .result-amount { font-size: clamp(36px, 5vw, 56px); }
+.result-period { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-faint); }
+
+/* ═══ MAC SAMUEL ═══ */
+#mac-samuel {
+  padding: 120px 48px;
+  background: var(--surface);
+  border-top: 1px solid rgba(212,175,55,0.08);
+  border-bottom: 1px solid rgba(212,175,55,0.08);
+}
+.mac-layout {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 420px 1fr; gap: 100px; align-items: center;
+}
+@media (max-width: 1024px) { .mac-layout { grid-template-columns: 1fr; gap: 64px; } }
+
+.mac-portrait {
+  position: relative;
+}
+.mac-portrait-frame {
+  aspect-ratio: 3/4; background: var(--surface2);
+  border: 1px solid rgba(212,175,55,0.15);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.mac-portrait-frame::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(139,0,0,0.3) 0%, transparent 60%, rgba(212,175,55,0.05) 100%);
+}
+.mac-portrait-frame::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson));
+}
+.mac-emoji-bg { font-size: 120px; opacity: 0.5; }
+.mac-name-plate {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 24px 28px;
+  background: linear-gradient(0deg, rgba(5,3,5,0.95), transparent);
+}
+.mac-name-plate h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 900; color: var(--text);
+}
+.mac-name-plate span { font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+
+.mac-corner-badge {
+  position: absolute; top: -1px; right: -1px;
+  background: linear-gradient(135deg, var(--crimson), #3D0000);
+  border: 1px solid rgba(212,175,55,0.3);
+  padding: 16px 20px; text-align: center;
+}
+.mac-corner-badge .badge-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1;
+}
+.mac-corner-badge .badge-sm { font-size: 9px; letter-spacing: 2px; color: var(--text-muted); margin-top: 2px; }
+
+.mac-info {}
+.mac-info .section-label { margin-bottom: 8px; }
+.mac-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 68px); font-weight: 900; line-height: 1;
+  margin-bottom: 6px;
+}
+.mac-info .mac-role-txt {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 20px; color: var(--gold); margin-bottom: 28px;
+}
+.mac-info .divider { margin-bottom: 28px; }
+.mac-bio-text {
+  font-size: 16px; line-height: 1.9; color: var(--text-muted);
+  margin-bottom: 36px;
+}
+.mac-bio-text em { color: var(--gold-pale); font-style: normal; }
+.mac-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ═══ CALL CENTER ═══ */
+#call-center {
+  padding: 120px 48px;
+  max-width: 1200px; margin: 0 auto;
+}
+.cc-intro { text-align: center; max-width: 700px; margin: 0 auto 80px; }
+
+.voip-feature {
+  background: var(--surface); border: 1px solid rgba(0,201,87,0.25);
+  padding: 40px 48px; margin-bottom: 80px;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center;
+  position: relative; overflow: hidden;
+}
+@media (max-width: 768px) { .voip-feature { grid-template-columns: 1fr; } }
+.voip-feature::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+}
+.voip-feature::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(0,201,87,0.04) 0%, transparent 60%);
+}
+.voip-icon-big { font-size: 64px; }
+.voip-content { position: relative; z-index: 1; }
+.voip-content h3 {
+  font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
+  margin-bottom: 8px; color: var(--text);
+}
+.voip-content p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+.voip-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.voip-chip {
+  background: rgba(0,201,87,0.08); border: 1px solid rgba(0,201,87,0.2);
+  padding: 5px 12px; font-size: 11px; color: var(--emerald); letter-spacing: 0.5px;
+}
+.voip-price-tag { text-align: center; position: relative; z-index: 1; }
+.voip-price-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900; color: var(--emerald); line-height: 1;
+}
+.voip-price-label { font-size: 12px; color: var(--text-faint); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+.voip-free { font-size: 18px; font-weight: 700; color: var(--emerald); margin-top: 6px; }
+
+.cc-missions { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
+@media (max-width: 600px) { .cc-missions { grid-template-columns: 1fr; } }
+
+.cc-mission {
+  background: var(--surface); border: 1px solid rgba(212,175,55,0.06);
+  padding: 52px 40px; transition: all 0.4s;
+}
+.cc-mission:hover { background: var(--surface2); border-color: rgba(212,175,55,0.2); }
+.cc-mission-icon { font-size: 44px; margin-bottom: 24px; display: block; }
+.cc-mission h3 {
+  font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700;
+  margin-bottom: 16px;
+}
+.cc-mission p { font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+.cc-mission .earn-tag {
+  display: inline-block; margin-top: 20px;
+  font-size: 13px; color: var(--gold); letter-spacing: 1px;
+  border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 4px;
+}
+
+.cc-pay-table {
+  margin: 80px 0; background: var(--surface);
+  border: 1px solid rgba(212,175,55,0.1); overflow: hidden;
+}
+.pay-table-header {
+  display: grid; grid-template-columns: 2fr 2fr 1fr 2fr;
+  background: rgba(139,0,0,0.25); padding: 16px 24px;
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+}
+@media (max-width: 600px) { 
+  .pay-table-header, .pay-row { grid-template-columns: 1fr 1fr; }
+  .pay-table-header span:nth-child(3),
+  .pay-table-header span:nth-child(4),
+  .pay-row span:nth-child(3),
+  .pay-row span:nth-child(4) { display: none; }
+}
+.pay-table-header span {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+}
+.pay-row {
+  display: grid; grid-template-columns: 2fr 2fr 1fr 2fr;
+  padding: 18px 24px; border-bottom: 1px solid rgba(212,175,55,0.04);
+  align-items: center; transition: background 0.2s;
+}
+.pay-row:hover { background: rgba(212,175,55,0.03); }
+.pay-row:last-child { border-bottom: none; }
+.pay-row .pay-name { font-weight: 500; color: var(--text); font-size: 14px; }
+.pay-row .pay-detail { font-size: 13px; color: var(--text-muted); }
+.pay-row .pay-amount { font-weight: 700; color: var(--gold); font-size: 15px; }
+.pay-row .pay-freq { font-size: 12px; color: var(--text-faint); }
+
+.cc-process { margin-top: 80px; }
+.process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-top: 48px; }
+@media (max-width: 900px) { .process-steps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 500px) { .process-steps { grid-template-columns: 1fr 1fr; } }
+
+.proc-step {
+  padding: 32px 20px; background: var(--surface);
+  border: 1px solid rgba(212,175,55,0.06);
+  text-align: center; transition: all 0.3s;
+}
+.proc-step:hover { background: var(--surface2); border-color: rgba(212,175,55,0.2); }
+.proc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 900; color: rgba(212,175,55,0.15);
+  line-height: 1; margin-bottom: 14px;
+}
+.proc-step h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+.proc-step p { font-size: 11px; color: var(--text-faint); line-height: 1.6; }
+
+/* ═══ SOCIAL PROOF ═══ */
+#proof {
+  padding: 120px 48px;
+  background: var(--surface);
+  border-top: 1px solid rgba(212,175,55,0.08);
+}
+.proof-inner { max-width: 1100px; margin: 0 auto; }
+.proof-header { text-align: center; margin-bottom: 80px; }
+
+.proof-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+@media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
+
+.proof-card {
+  background: var(--surface2); border: 1px solid rgba(212,175,55,0.06);
+  padding: 44px 36px; transition: all 0.4s;
+}
+.proof-card:hover { border-color: rgba(212,175,55,0.2); }
+.proof-stars { color: var(--gold); font-size: 16px; letter-spacing: 3px; margin-bottom: 20px; }
+.proof-quote {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 16px; line-height: 1.75; color: var(--text-muted);
+  margin-bottom: 28px; position: relative;
+}
+.proof-quote::before {
+  content: '"'; font-size: 60px; color: rgba(212,175,55,0.1);
+  font-family: 'Playfair Display', serif;
+  position: absolute; top: -10px; left: -10px; line-height: 1;
+}
+.proof-author { display: flex; align-items: center; gap: 14px; }
+.proof-av {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson), var(--gold-dim));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900;
+  flex-shrink: 0;
+}
+.proof-name { font-size: 15px; font-weight: 600; }
+.proof-role { font-size: 11px; color: var(--text-faint); margin-top: 3px; letter-spacing: 1px; }
+
+/* ═══ FINAL CTA ═══ */
+#final-cta {
+  padding: 160px 48px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 100%, rgba(139,0,0,0.3) 0%, transparent 60%),
+    var(--obsidian);
+  border-top: 1px solid rgba(212,175,55,0.08);
+  position: relative; overflow: hidden;
+}
+#final-cta::before {
+  content: 'SIE';
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: 400px; color: rgba(212,175,55,0.02);
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; user-select: none; line-height: 1;
+}
+.final-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.final-inner .section-h2 { font-size: clamp(44px, 7vw, 88px); }
+.final-sub { font-size: 18px; line-height: 1.8; color: var(--text-muted); margin: 24px auto 56px; max-width: 520px; }
+.final-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+.final-note { font-size: 12px; color: var(--text-faint); letter-spacing: 1px; }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: var(--ink); border-top: 1px solid rgba(212,175,55,0.1);
+  padding: 48px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900;
+  color: var(--gold); letter-spacing: 3px;
+}
+.footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links a { font-size: 11px; color: var(--text-faint); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 11px; color: var(--text-faint); }
+.footer-tagline { font-family: 'Playfair Display', serif; font-style: italic; color: var(--text-muted); font-size: 13px; }
+
+/* ═══ NOTIFICATION ═══ */
+.notif-pop {
+  position: fixed; bottom: 30px; left: 30px; z-index: 9997;
+  background: var(--surface2); border: 1px solid rgba(212,175,55,0.2);
+  padding: 16px 20px; max-width: 310px;
+  display: flex; gap: 14px; align-items: flex-start;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+  transform: translateX(-400px);
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.notif-pop.show { transform: translateX(0); }
+.notif-pop-icon { font-size: 24px; flex-shrink: 0; }
+.notif-pop-body { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.notif-pop-body strong { color: var(--text); display: block; font-size: 14px; margin-bottom: 3px; }
+.notif-pop-time { font-size: 10px; color: var(--gold); margin-top: 5px; display: block; letter-spacing: 1px; }
+
+/* ═══ WA FLOAT ═══ */
+.wa-btn {
+  position: fixed; bottom: 30px; right: 30px; z-index: 9997;
+  width: 62px; height: 62px; border-radius: 50%;
+  background: #25D366; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; text-decoration: none;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+  animation: waFloat 3s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.wa-btn:hover { transform: scale(1.1); }
+@keyframes waFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+/* ═══ REVEAL ═══ */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv.on { opacity: 1; transform: translateY(0); }
+.rv-l { opacity: 0; transform: translateX(-32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv-l.on { opacity: 1; transform: translateX(0); }
+.rv-r { opacity: 0; transform: translateX(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv-r.on { opacity: 1; transform: translateX(0); }
+
+/* ═══ UTILS ═══ */
+@keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+@media (max-width: 480px) {
+  nav { padding: 14px 16px; }
+  #empire-stats, #how-it-works, #revenue, #ai-brain, #calculator,
+  #mac-samuel, #call-center, #proof, #final-cta { padding: 80px 20px; }
+  footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor">
+  <div class="cursor-dot" id="cdot"></div>
+  <div class="cursor-ring" id="cring"></div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif-pop" id="notif">
+  <div class="notif-pop-icon" id="n-icon">💰</div>
+  <div class="notif-pop-body">
+    <strong id="n-name">Roseline M.</strong>
+    <span id="n-msg">vient de recevoir 3 500 HTG de commission</span>
+    <span class="notif-pop-time" id="n-time">Il y a 2 min · Port-au-Prince</span>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/50948111475" class="wa-btn" target="_blank" title="Parler maintenant">💬</a>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">SIE</a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">Système</a></li>
+    <li><a href="#revenue">Revenus</a></li>
+    <li><a href="#calculator">Calculateur</a></li>
+    <li><a href="#mac-samuel">CEO</a></li>
+    <li><a href="#call-center">Carrière</a></li>
+  </ul>
+  <a href="https://wa.me/50948111475" class="nav-cta" target="_blank">Démarrer</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="800" fill="url(#grid)"/>
+    </svg>
+  </div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-overline">SIE Global Consultant Group · Haïti</div>
+
+    <h1 class="hero-headline">
+      <span class="line-1">L'Argent</span>
+      <span class="line-2">Travaille Pour Vous</span>
+      <span class="line-3">Le Premier Empire Automatique d'Haïti</span>
+    </h1>
+
+    <p class="hero-sub">
+      Pendant que vous vivez votre vie, le système SIE Global
+      <strong>vend, recrute, forme et génère des revenus</strong>
+      pour vous — 24 heures sur 24, 7 jours sur 7, partout dans le monde.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/50948111475" class="btn-empire" target="_blank">
+        💰 Activer mon Revenu Passif
+      </a>
+      <a href="#calculator" class="btn-ghost">
+        📊 Voir mon Potentiel →
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Défiler</span>
+  </div>
+</section>
+
+<!-- ═══ WEALTH TICKER ═══ -->
+<div class="wealth-ticker">
+  <div class="ticker-row">
+    <div class="ticker-scroll">
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Jean-Paul R.</span> <span class="tick-val">+1 800 HTG</span> <span class="tick-change">▲ Commission</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">SIE BANK</span> <span class="tick-val">12 inscriptions</span> <span class="tick-change">▲ Aujourd'hui</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Marie C.</span> <span class="tick-val">+$7 USD</span> <span class="tick-change">▲ Recrutement</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">BOUTIQUE PAYHIP</span> <span class="tick-val">7 commandes</span> <span class="tick-change">▲ Auto-traité</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Ludner P.</span> <span class="tick-val">+5 000 HTG</span> <span class="tick-change">▲ SIE Deals</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">FORMATION PRO</span> <span class="tick-val">3 ventes</span> <span class="tick-change">▲ Cap-Haïtien</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Farah J.</span> <span class="tick-val">+2 400 HTG</span> <span class="tick-change">▲ Parrainage</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">HOLINESS SCHOOL</span> <span class="tick-val">2 inscriptions</span> <span class="tick-change">▲ Ce mois</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Jean-Paul R.</span> <span class="tick-val">+1 800 HTG</span> <span class="tick-change">▲ Commission</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">SIE BANK</span> <span class="tick-val">12 inscriptions</span> <span class="tick-change">▲ Aujourd'hui</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Marie C.</span> <span class="tick-val">+$7 USD</span> <span class="tick-change">▲ Recrutement</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">BOUTIQUE PAYHIP</span> <span class="tick-val">7 commandes</span> <span class="tick-change">▲ Auto-traité</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Ludner P.</span> <span class="tick-val">+5 000 HTG</span> <span class="tick-change">▲ SIE Deals</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">FORMATION PRO</span> <span class="tick-val">3 ventes</span> <span class="tick-change">▲ Cap-Haïtien</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Farah J.</span> <span class="tick-val">+2 400 HTG</span> <span class="tick-change">▲ Parrainage</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">HOLINESS SCHOOL</span> <span class="tick-val">2 inscriptions</span> <span class="tick-change">▲ Ce mois</span></span>
+    </div>
+  </div>
+  <div class="ticker-row">
+    <div class="ticker-scroll ticker-scroll-rev">
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">AGENTS ACTIFS</span> <span class="tick-val">1,247</span> <span class="tick-change">▲ +23 ce mois</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Claudine M.</span> <span class="tick-val">+3 200 HTG</span> <span class="tick-change">▲ Commissions</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">SIE DEALS</span> <span class="tick-val">Propriété vendue</span> <span class="tick-change">▲ +18K HTG</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Michelet F.</span> <span class="tick-val">+$21 USD</span> <span class="tick-change">▲ 3 recrues</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">VOIP SERVICE</span> <span class="tick-val">$70/mois offert</span> <span class="tick-change">▲ USA & Canada</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Sandra L.</span> <span class="tick-val">+4 500 HTG</span> <span class="tick-change">▲ Ce mois</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">REVENUS DISTRIBUÉS</span> <span class="tick-val">₲ 2.4M</span> <span class="tick-change">▲ Total</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Marc A.</span> <span class="tick-val">+900 HTG</span> <span class="tick-change">▲ Ce matin</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">AGENTS ACTIFS</span> <span class="tick-val">1,247</span> <span class="tick-change">▲ +23 ce mois</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Claudine M.</span> <span class="tick-val">+3 200 HTG</span> <span class="tick-change">▲ Commissions</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">SIE DEALS</span> <span class="tick-val">Propriété vendue</span> <span class="tick-change">▲ +18K HTG</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Michelet F.</span> <span class="tick-val">+$21 USD</span> <span class="tick-change">▲ 3 recrues</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">VOIP SERVICE</span> <span class="tick-val">$70/mois offert</span> <span class="tick-change">▲ USA & Canada</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Sandra L.</span> <span class="tick-val">+4 500 HTG</span> <span class="tick-change">▲ Ce mois</span></span>
+      <span class="tick-item"><span class="tick-dot gold"></span><span class="tick-name">REVENUS DISTRIBUÉS</span> <span class="tick-val">₲ 2.4M</span> <span class="tick-change">▲ Total</span></span>
+      <span class="tick-item"><span class="tick-dot"></span><span class="tick-name">Marc A.</span> <span class="tick-val">+900 HTG</span> <span class="tick-change">▲ Ce matin</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EMPIRE STATS ═══ -->
+<section id="empire-stats">
+  <div class="stats-headline rv">
+    <span class="section-label">L'Empire en Chiffres</span>
+    <h2 class="section-h2">Chaque Chiffre<br><span style="color:var(--gold)">Est une Preuve.</span></h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-block rv">
+      <div class="stat-big"><span id="s1">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-desc">Agents Actifs</div>
+      <div class="stat-sub">à travers toute Haïti</div>
+    </div>
+    <div class="stat-block rv">
+      <div class="stat-big">₲<span id="s2">0</span><span class="stat-unit">M</span></div>
+      <div class="stat-desc">Revenus Distribués</div>
+      <div class="stat-sub">en commissions versées</div>
+    </div>
+    <div class="stat-block rv">
+      <div class="stat-big"><span id="s3">0</span></div>
+      <div class="stat-desc">Plateformes Actives</div>
+      <div class="stat-sub">générant des revenus 24/7</div>
+    </div>
+    <div class="stat-block rv">
+      <div class="stat-big"><span id="s4">0</span><span class="stat-unit">h</span></div>
+      <div class="stat-desc">Disponibilité</div>
+      <div class="stat-sub">le système ne dort jamais</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how-it-works">
+  <div class="hiw-inner">
+    <div class="hiw-header">
+      <span class="section-label rv">Le Mécanisme</span>
+      <h2 class="section-h2 rv">Comment l'Argent<br><span style="color:var(--gold)">Travaille Pour Vous</span></h2>
+      <div class="divider" style="margin:24px auto;"></div>
+      <p class="section-p rv" style="margin:0 auto;">
+        SIE Global a bâti un écosystème à 6 branches où chaque action génère 
+        des revenus automatiques — pour vous, même en votre absence.
+      </p>
+    </div>
+    <div class="hiw-steps">
+      <div class="hiw-step rv">
+        <span class="step-number">01</span>
+        <span class="step-icon">🔗</span>
+        <h3 class="step-title">Vous Rejoignez</h3>
+        <p class="step-desc">Inscription gratuite comme Agent SIE. Vous recevez votre lien unique de parrainage et accès à toutes les plateformes de revenus simultanément.</p>
+        <span class="step-earn">➔ Zéro investissement requis</span>
+      </div>
+      <div class="hiw-step rv">
+        <span class="step-number">02</span>
+        <span class="step-icon">📲</span>
+        <h3 class="step-title">Vous Partagez</h3>
+        <p class="step-desc">Partagez votre lien sur WhatsApp, Instagram, Facebook. Chaque personne qui clique et s'inscrit via votre lien vous génère une commission automatique.</p>
+        <span class="step-earn">➔ Commission à chaque clic converti</span>
+      </div>
+      <div class="hiw-step rv">
+        <span class="step-number">03</span>
+        <span class="step-icon">💰</span>
+        <h3 class="step-title">Vous Encaissez</h3>
+        <p class="step-desc">Les commissions s'accumulent en temps réel sur toutes les plateformes SIE. Le système vend, recrute et facture pendant que vous dormez, mangez ou voyagez.</p>
+        <span class="step-earn">➔ Revenus passifs à vie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVENUE STREAMS ═══ -->
+<section id="revenue">
+  <div class="rev-header">
+    <div>
+      <span class="section-label rv">6 Sources de Richesse</span>
+      <h2 class="section-h2 rv">Chaque Plateforme<br><span style="color:var(--gold)">Génère.</span></h2>
+      <div class="divider rv"></div>
+      <p class="section-p rv">
+        Votre argent circule simultanément sur 6 branches de l'empire SIE. 
+        Chaque branche est un moteur de revenus indépendant.
+      </p>
+    </div>
+    <p class="rev-tagline rv">
+      "Un seul lien.<br>Six sources de revenus.<br>Une vie transformée."
+    </p>
+  </div>
+  <div class="rev-grid">
+    <a href="https://tangerine-lokum-a044ec.netlify.app/" class="rev-card rv" data-num="01" target="_blank">
+      <span class="rev-card-icon">🏦</span>
+      <h3 class="rev-card-title">SIE Global Bank</h3>
+      <p class="rev-card-desc">Services bancaires digitaux pour tous les Haïtiens. Recrutez des clients banque et encaissez une commission récurrente sur chaque compte ouvert.</p>
+      <span class="rev-commission">500–2 000 HTG par client recruté</span>
+    </a>
+    <a href="https://hilarious-piroshki-cbb450.netlify.app/" class="rev-card rv" data-num="02" target="_blank">
+      <span class="rev-card-icon">🎓</span>
+      <h3 class="rev-card-title">Formations Pro</h3>
+      <p class="rev-card-desc">Marketing digital, service client, anglais, informatique, cosmetologie. 15% de commission sur chaque inscription — vendu automatiquement en ligne.</p>
+      <span class="rev-commission">15% sur chaque vente · 30 USD/formation</span>
+    </a>
+    <a href="https://silver-lily-db006a.netlify.app/" class="rev-card rv" data-num="03" target="_blank">
+      <span class="rev-card-icon">🛍️</span>
+      <h3 class="rev-card-title">Boutique SIE</h3>
+      <p class="rev-card-desc">Boutique Payhip entièrement automatisée. Produits numériques et physiques vendus et livrés sans intervention humaine. Commissions instantanées.</p>
+      <span class="rev-commission">10–20% par commande automatique</span>
+    </a>
+    <a href="https://dapper-pika-bb3d29.netlify.app/" class="rev-card rv" data-num="04" target="_blank">
+      <span class="rev-card-icon">🏠</span>
+      <h3 class="rev-card-title">SIE Global Deals</h3>
+      <p class="rev-card-desc">Ventes de propriétés immobilières et véhicules. Les commissions les plus élevées du réseau. Une seule transaction peut changer votre vie financièrement.</p>
+      <span class="rev-commission">5 000–50 000 HTG par transaction</span>
+    </a>
+    <a href="https://earnest-salmiakki-dbe1d4.netlify.app/" class="rev-card rv" data-num="05" target="_blank">
+      <span class="rev-card-icon">🏥</span>
+      <h3 class="rev-card-title">Orientation Hospitalière</h3>
+      <p class="rev-card-desc">Orientez les familles haïtiennes vers les meilleurs services médicaux. Un service humain et rémunérateur qui améliore des vies tout en générant des revenus.</p>
+      <span class="rev-commission">200–800 HTG par consultation</span>
+    </a>
+    <a href="https://genuine-creponne-90cf9b.netlify.app/" class="rev-card rv" data-num="06" target="_blank">
+      <span class="rev-card-icon">📚</span>
+      <h3 class="rev-card-title">Holiness School</h3>
+      <p class="rev-card-desc">École chrétienne maternelle et fondamentale à La Plaine. Référez des familles pour inscrire leurs enfants et percevez une commission sur chaque inscription scolaire.</p>
+      <span class="rev-commission">300–1 000 HTG par inscription</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ AI MONEY BRAIN ═══ -->
+<section id="ai-brain">
+  <div class="ai-inner">
+    <div class="ai-visual rv-l">
+      <div class="ai-ring ai-ring-1"></div>
+      <div class="ai-ring ai-ring-2"></div>
+      <div class="ai-ring ai-ring-3"></div>
+      <div class="ai-center">
+        <span class="ai-center-emoji">🧠</span>
+        <span class="ai-center-label">IA SIE</span>
+      </div>
+      <div class="ai-orbit-label" style="top:8%;left:55%;">💰 Commissions</div>
+      <div class="ai-orbit-label" style="bottom:20%;left:5%;">🎓 Formations</div>
+      <div class="ai-orbit-label" style="top:45%;right:0%;">🏦 Banque</div>
+      <div class="ai-orbit-label" style="bottom:5%;right:15%;">📲 Recrutement</div>
+    </div>
+    <div class="ai-chat rv-r">
+      <span class="section-label">Intelligence Artificielle</span>
+      <h2 class="section-h2" style="font-size:clamp(30px,4vw,48px);margin-bottom:12px;">Votre Conseiller IA<br><span style="color:var(--gold)">Ne Dort Jamais</span></h2>
+      <div class="divider"></div>
+      <p class="section-p" style="font-size:14px;margin-bottom:32px;">
+        L'IA SIE Global répond à vos visiteurs, les persuade et les convertit en clients — 
+        automatiquement, à toute heure, en français ou en créole.
+      </p>
+      <div class="chat-window">
+        <div class="chat-top">
+          <div class="chat-av">S</div>
+          <div>
+            <div class="chat-name-txt">SIE Assistant IA</div>
+            <div class="chat-online">● En ligne maintenant</div>
+          </div>
+          <div class="chat-status-dot"></div>
+        </div>
+        <div class="chat-body" id="chat-body"></div>
+        <div class="chat-foot">
+          <input class="chat-in" id="chat-in" placeholder="Posez votre question sur SIE Global…" />
+          <button class="chat-send" onclick="sendMsg()">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INCOME CALCULATOR ═══ -->
+<section id="calculator">
+  <span class="section-label rv" style="display:block;text-align:center;">Calculateur de Fortune</span>
+  <h2 class="section-h2 rv" style="text-align:center;">Combien Méritez-Vous<br><span style="color:var(--gold)">Par Mois ?</span></h2>
+  <p class="section-p rv" style="text-align:center;margin:0 auto 0;">
+    Ajustez les curseurs. Regardez votre richesse potentielle apparaître en temps réel.
+  </p>
+
+  <div class="calc-container rv">
+    <div class="calc-input-row">
+      <div class="calc-field">
+        <label>Clients recrutés par mois</label>
+        <div class="calc-slider-wrap">
+          <input type="range" class="empire-slider" id="sl-clients" min="1" max="60" value="10" oninput="recalc()">
+          <div class="slider-val" id="sv-clients">10</div>
+          <div class="slider-label">clients / mois</div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Plateformes actives</label>
+        <div class="calc-slider-wrap">
+          <input type="range" class="empire-slider" id="sl-plat" min="1" max="6" value="3" oninput="recalc()">
+          <div class="slider-val" id="sv-plat">3</div>
+          <div class="slider-label">plateformes simultanées</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-result-grid">
+      <div class="result-box rv">
+        <div class="result-amount" id="r-day">₲ 417</div>
+        <div class="result-period">Par Jour</div>
+      </div>
+      <div class="result-box featured rv">
+        <div class="result-amount" id="r-month">₲ 12,500</div>
+        <div class="result-period">Par Mois</div>
+      </div>
+      <div class="result-box rv">
+        <div class="result-amount" id="r-year">₲ 150K</div>
+        <div class="result-period">Par An</div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/50948111475" class="btn-empire" style="display:flex;justify-content:center;max-width:400px;margin:0 auto;" target="_blank">
+      🚀 Je veux ces revenus — Démarrer maintenant
+    </a>
+  </div>
+</section>
+
+<!-- ═══ MAC SAMUEL ═══ -->
+<section id="mac-samuel">
+  <div class="mac-layout">
+    <div class="mac-portrait rv-l">
+      <div class="mac-portrait-frame">
+        <div class="mac-emoji-bg">🎤</div>
+        <div class="mac-name-plate">
+          <h3>Mac Samuel Chery</h3>
+          <span>Artiste · Entrepreneur · Visionnaire</span>
+        </div>
+      </div>
+      <div class="mac-corner-badge">
+        <div class="badge-big">CEO</div>
+        <div class="badge-sm">SIE Global</div>
+      </div>
+    </div>
+    <div class="mac-info rv-r">
+      <span class="section-label">Fondateur de l'Empire</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(44px,5vw,72px);font-weight:900;line-height:1;margin-bottom:6px;">Mac Samuel<br><span style="color:var(--gold)">Chery</span></h2>
+      <div class="mac-role-txt">Artiste & CEO — SIE Global Consultant Group</div>
+      <div class="divider"></div>
+      <p class="mac-bio-text">
+        Artiste haïtien accompli et entrepreneur visionnaire, Mac Samuel Chery a fondé SIE Global
+        avec une conviction profonde : <em>l'espoir n'est pas un luxe, c'est un droit</em>.
+        Sa musique inspire des milliers d'âmes. Son empire économique élève des milliers de familles.
+        Ensemble, ils portent une seule mission —
+        <em>vendre l'espoir aux pauvres et transformer Haïti de l'intérieur</em>.
+      </p>
+      <div class="mac-btns">
+        <a href="https://fancy-pothos-ff5cfd.netlify.app/" class="btn-empire" target="_blank">
+          🎤 Profil Artiste Complet
+        </a>
+        <a href="https://wa.me/50944266746?text=Bonjour%2C%20je%20veux%20plus%20d'infos%20sur%20Mac%20Samuel%20Chery" class="btn-ghost" target="_blank">
+          💳 Sa Carte Personnelle
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CALL CENTER ═══ -->
+<section id="call-center">
+  <div class="cc-intro">
+    <span class="section-label rv">Offre d'Emploi Officielle</span>
+    <h2 class="section-h2 rv">Rejoignez l'Équipe.<br><span style="color:var(--gold)">Gagnez Depuis Chez Vous.</span></h2>
+    <div class="divider rv" style="margin:24px auto;"></div>
+    <p class="section-p rv" style="margin:0 auto;">
+      Devenez Agent Consultant SIE. Travaillez à distance, appelez les USA et le Canada — 
+      et recevez un service téléphonique de $70/mois entièrement offert.
+    </p>
+  </div>
+
+  <!-- VOIP FEATURE -->
+  <div class="voip-feature rv">
+    <div class="voip-icon-big">📞</div>
+    <div class="voip-content">
+      <h3>Service VoIP Premium — Haïti → USA & Canada</h3>
+      <p>Appels illimités vers les États-Unis et le Canada, qualité HD, compatible mobile et ordinateur. Activation en moins de 24h. Inclus automatiquement dans votre package agent.</p>
+      <div class="voip-chips">
+        <span class="voip-chip">📞 Illimité USA</span>
+        <span class="voip-chip">🇨🇦 Canada inclus</span>
+        <span class="voip-chip">🎧 Qualité HD</span>
+        <span class="voip-chip">📱 Mobile & PC</span>
+        <span class="voip-chip">⚡ Activation 24h</span>
+        <span class="voip-chip">✅ 100% Offert</span>
+      </div>
+    </div>
+    <div class="voip-price-tag">
+      <div class="voip-price-num">$70</div>
+      <div class="voip-price-label">/mois · Valeur réelle</div>
+      <div class="voip-free">Offert à chaque Agent</div>
+    </div>
+  </div>
+
+  <!-- MISSIONS -->
+  <div class="cc-missions">
+    <div class="cc-mission rv-l">
+      <span class="cc-mission-icon">🤝</span>
+      <h3>Sponsors & Investisseurs</h3>
+      <p>Identifiez et contactez des sponsors et investisseurs aux USA, au Canada et en Haïti pour soutenir l'école Holiness et la Formation SIE. Chaque partenariat signé vous rapporte un bonus significatif.</p>
+      <span class="earn-tag">Bonus sur chaque partenariat conclu</span>
+    </div>
+    <div class="cc-mission rv-r">
+      <span class="cc-mission-icon">👥</span>
+      <h3>Recrutement d'Agents</h3>
+      <p>Recrutez de nouveaux candidats pour la formation professionnelle intensive de 2 semaines à 30 USD. Chaque candidat confirmé vous rapporte directement 7 USD de commission — sans plafond.</p>
+      <span class="earn-tag">$7 USD par recrue · illimité</span>
+    </div>
+  </div>
+
+  <!-- PAY TABLE -->
+  <div class="cc-pay-table rv">
+    <div class="pay-table-header">
+      <span>Composante</span>
+      <span>Détail</span>
+      <span>Montant</span>
+      <span>Fréquence</span>
+    </div>
+    <div class="pay-row">
+      <span class="pay-name">Taux Fixe (Flat Rate)</span>
+      <span class="pay-detail">Rémunération garantie par période</span>
+      <span class="pay-amount">À définir</span>
+      <span class="pay-freq">Toutes les 2 semaines</span>
+    </div>
+    <div class="pay-row">
+      <span class="pay-name">Commission Recrutement</span>
+      <span class="pay-detail">Par agent recruté et inscrit (30 USD)</span>
+      <span class="pay-amount">$7 USD</span>
+      <span class="pay-freq">Par recrue confirmée</span>
+    </div>
+    <div class="pay-row">
+      <span class="pay-name">Service VoIP Premium</span>
+      <span class="pay-detail">Appels illimités Haïti → USA & Canada</span>
+      <span class="pay-amount" style="color:var(--emerald);">$70 USD</span>
+      <span class="pay-freq">Offert chaque mois</span>
+    </div>
+    <div class="pay-row">
+      <span class="pay-name">Formation Professionnelle</span>
+      <span class="pay-detail">2 semaines intensives dès l'embauche</span>
+      <span class="pay-amount" style="color:var(--emerald);">Incluse</span>
+      <span class="pay-freq">À l'embauche</span>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="cc-process">
+    <h3 class="section-h2 rv" style="text-align:center;font-size:clamp(28px,4vw,44px);margin-bottom:8px;">5 Étapes pour<br><span style="color:var(--gold)">Commencer</span></h3>
+    <div class="process-steps">
+      <div class="proc-step rv">
+        <div class="proc-num">01</div>
+        <h4>Candidature</h4>
+        <p>WhatsApp : "Candidature Agent Consultant" + nom + zone de résidence</p>
+      </div>
+      <div class="proc-step rv">
+        <div class="proc-num">02</div>
+        <h4>Entretien</h4>
+        <p>Entretien téléphonique pour évaluer profil, motivation et aptitudes</p>
+      </div>
+      <div class="proc-step rv">
+        <div class="proc-num">03</div>
+        <h4>Formation 2 Sem.</h4>
+        <p>Techniques de vente, présentation SIE, outils VoIP — tout inclus</p>
+      </div>
+      <div class="proc-step rv">
+        <div class="proc-num">04</div>
+        <h4>Activation VoIP</h4>
+        <p>Service $70/mois activé sous 24h — vous êtes immédiatement opérationnel</p>
+      </div>
+      <div class="proc-step rv">
+        <div class="proc-num">05</div>
+        <h4>Premier Salaire</h4>
+        <p>Première rémunération versée après 2 semaines d'activité complètes</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:64px;" class="rv">
+      <p style="font-size:13px;color:var(--text-faint);margin-bottom:24px;letter-spacing:1px;">
+        📍 Delmas 75, Port-au-Prince · +509 44 26 67 46 · Les places sont <strong style="color:var(--gold)">limitées</strong>
+      </p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/50944266746?text=Bonjour%2C%20je%20souhaite%20postuler%20au%20poste%20d%27Agent%20Consultant%20SIE%20Global" class="btn-empire" target="_blank">
+          💬 Postuler via WhatsApp
+        </a>
+        <a href="https://splendorous-granita-8acb3a.netlify.app/" class="btn-ghost" target="_blank">
+          📋 Voir l'Offre Complète
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF ═══ -->
+<section id="proof">
+  <div class="proof-inner">
+    <div class="proof-header">
+      <span class="section-label rv">Témoignages</span>
+      <h2 class="section-h2 rv">Ils ont choisi SIE.<br><span style="color:var(--gold)">Leur vie a changé.</span></h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card rv">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">En trois semaines, j'ai recruté 8 agents et reçu plus de 12 000 HTG de commissions. Le système travaille pour moi même lorsque je dors. C'est réel.</p>
+        <div class="proof-author">
+          <div class="proof-av">R</div>
+          <div>
+            <div class="proof-name">Roseline M.</div>
+            <div class="proof-role">Agent SIE · Pétion-Ville</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card rv">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">J'ai partagé mon lien un soir sur WhatsApp. Le lendemain matin, deux inscriptions et 3 000 HTG dans mon compte. Je n'avais rien fait de plus.</p>
+        <div class="proof-author">
+          <div class="proof-av">J</div>
+          <div>
+            <div class="proof-name">Jean-Baptiste F.</div>
+            <div class="proof-role">Agent SIE · La Plaine</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card rv">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">La formation service client de SIE m'a permis de décrocher un emploi en moins d'un mois. Cette organisation vend vraiment de l'espoir, et elle tient sa promesse.</p>
+        <div class="proof-author">
+          <div class="proof-av">M</div>
+          <div>
+            <div class="proof-name">Mireille D.</div>
+            <div class="proof-role">Diplômée SIE · Croix-des-Bouquets</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section id="final-cta">
+  <div class="final-inner">
+    <span class="section-label rv">Le Moment est Venu</span>
+    <h2 class="section-h2 rv">
+      Arrêtez d'Attendre<br>
+      la <span style="color:var(--gold);font-style:italic;">Richesse.</span>
+    </h2>
+    <p class="final-sub rv">
+      Des milliers d'Haïtiens ont déjà activé leur revenu passif avec SIE Global.
+      Chaque seconde qui passe est de l'argent que vous n'avez pas encore gagné.
+    </p>
+    <div class="final-buttons rv">
+      <a href="https://wa.me/50948111475" class="btn-empire" target="_blank" style="font-size:15px;padding:22px 52px;">
+        💰 Rejoindre l'Empire SIE Maintenant
+      </a>
+    </div>
+    <p class="final-note rv">Inscription gratuite · Commissions immédiates · Aucune expérience requise · Haïti & Diaspora</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">SIE</div>
+  <div class="footer-links">
+    <a href="https://endearing-marshmallow-e7df33.netlify.app/">Hub Central</a>
+    <a href="https://fancy-pothos-ff5cfd.netlify.app/">Mac Samuel</a>
+    <a href="https://splendorous-granita-8acb3a.netlify.app/">Carrière</a>
+    <a href="mailto:sieglobalconsultantgroup@gmail.com">Email</a>
+    <a href="https://wa.me/50948111475">WhatsApp</a>
+  </div>
+  <div>
+    <div class="footer-copy">© 2025 SIE Global Consultant Group · Santo 14, La Plaine, Haïti</div>
+    <div class="footer-tagline">« Vendre l'Espoir aux Pauvres »</div>
+  </div>
+</footer>
+
+<script>
+/* ══ CURSOR ══ */
+const cdot = document.getElementById('cdot');
+const cring = document.getElementById('cring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cdot.style.left = mx+'px'; cdot.style.top = my+'px'; });
+(function animCursor() {
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  cring.style.left = rx+'px'; cring.style.top = ry+'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,input').forEach(el => {
+  el.addEventListener('mouseenter', () => { cring.style.width='56px'; cring.style.height='56px'; });
+  el.addEventListener('mouseleave', () => { cring.style.width='36px'; cring.style.height='36px'; });
+});
+
+/* ══ NAV SCROLL ══ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ══ REVEAL ══ */
+const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }), { threshold: 0.1 });
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el => ro.observe(el));
+
+/* ══ COUNTER ANIMATION ══ */
+function countUp(el, target, decimals=0) {
+  let start = 0; const step = target / 80;
+  const t = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = decimals ? start.toFixed(1) : Math.floor(start).toLocaleString('fr-FR');
+    if(start >= target) clearInterval(t);
+  }, 20);
+}
+const statsObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting) {
+      countUp(document.getElementById('s1'), 1247);
+      countUp(document.getElementById('s2'), 2.4, 1);
+      countUp(document.getElementById('s3'), 6);
+      countUp(document.getElementById('s4'), 24);
+      statsObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+statsObs.observe(document.getElementById('empire-stats'));
+
+/* ══ LIVE COUNTER FLICKER ══ */
+setInterval(() => {
+  const s1 = document.getElementById('s1');
+  if(s1) s1.textContent = (1247 + Math.floor(Math.random()*3)).toLocaleString('fr-FR');
+}, 7000);
+
+/* ══ CALCULATOR ══ */
+function recalc() {
+  const clients = +document.getElementById('sl-clients').value;
+  const plat = +document.getElementById('sl-plat').value;
+  document.getElementById('sv-clients').textContent = clients;
+  document.getElementById('sv-plat').textContent = plat;
+  const monthly = clients * 1250 * (0.7 + plat * 0.1);
+  const day = Math.round(monthly / 30);
+  const year = monthly * 12;
+  document.getElementById('r-day').textContent = '₲ ' + day.toLocaleString('fr-FR');
+  document.getElementById('r-month').textContent = '₲ ' + Math.round(monthly).toLocaleString('fr-FR');
+  document.getElementById('r-year').textContent = '₲ ' + (year >= 1000000 ? (year/1000000).toFixed(1)+'M' : year >= 1000 ? (year/1000).toFixed(0)+'K' : year);
+}
+recalc();
+
+/* ══ NOTIFICATIONS ══ */
+const notifs = [
+  {icon:'💰',name:'Roseline M.',msg:'vient de recevoir 3 500 HTG',time:'Il y a 2 min · Pétion-Ville'},
+  {icon:'✅',name:'Jean-Marc T.',msg:'a recruté un nouvel agent SIE',time:'Il y a 4 min · Port-au-Prince'},
+  {icon:'🎓',name:'Farah J.',msg:'a acheté la formation Marketing Digital',time:'Il y a 7 min · Cap-Haïtien'},
+  {icon:'🏦',name:'Claudine M.',msg:'vient d\'ouvrir un compte SIE Bank',time:'Il y a 11 min · Delmas'},
+  {icon:'🔗',name:'Ludner P.',msg:'a rejoint via un lien de parrainage',time:'Il y a 14 min · La Plaine'},
+  {icon:'🏠',name:'Marc A.',msg:'SIE Deals : commission de 8 000 HTG',time:'Il y a 19 min · Croix-des-Bouquets'},
+  {icon:'💳',name:'Sandra L.',msg:'vient de commander en boutique Payhip',time:'Il y a 23 min · Jacmel'},
+];
+let ni = 0;
+const np = document.getElementById('notif');
+function showNotif() {
+  const n = notifs[ni++ % notifs.length];
+  document.getElementById('n-icon').textContent = n.icon;
+  document.getElementById('n-name').textContent = n.name;
+  document.getElementById('n-msg').textContent = n.msg;
+  document.getElementById('n-time').textContent = n.time;
+  np.classList.add('show');
+  setTimeout(() => np.classList.remove('show'), 4000);
+}
+setTimeout(() => showNotif(), 3000);
+setInterval(() => showNotif(), 9000);
+
+/* ══ AI CHAT ══ */
+const SYSTEM = `Tu es l'IA de SIE Global Consultant Group Haïti — une organisation qui "vend l'espoir aux pauvres".
+Réponds TOUJOURS en français, sois chaleureux, persuasif, concis (2-3 phrases max).
+Tu dois convaincre le visiteur de rejoindre SIE via WhatsApp : https://wa.me/50948111475
+Mets en avant les revenus passifs, la facilité d'inscription gratuite, et l'impact social.
+Utilise des emojis pertinents. Crée toujours de l'urgence ("d'autres s'inscrivent en ce moment").`;
+
+const history = [];
+const conv = [
+  {r:'ai', t:'Bonjour ! 👋 Je suis l\'IA de SIE Global. Comment puis-je vous aider à démarrer votre revenu passif aujourd\'hui ?'},
+];
+
+function renderChat() {
+  const b = document.getElementById('chat-body');
+  b.innerHTML = '';
+  conv.forEach((m,i) => {
+    const d = document.createElement('div');
+    d.className = 'cmsg ' + (m.r === 'ai' ? 'ai-msg' : 'usr-msg');
+    d.textContent = m.t;
+    b.appendChild(d);
+    setTimeout(() => d.classList.add('vis'), i * 150 + 50);
+  });
+  setTimeout(() => b.scrollTop = b.scrollHeight, 200);
+}
+renderChat();
+
+async function sendMsg() {
+  const inp = document.getElementById('chat-in');
+  const txt = inp.value.trim(); if(!txt) return;
+  inp.value = '';
+  conv.push({r:'user', t:txt}); history.push({role:'user', content:txt}); renderChat();
+  const b = document.getElementById('chat-body');
+  const td = document.createElement('div');
+  td.className = 'typing vis';
+  td.innerHTML = '<span></span><span></span><span></span>';
+  b.appendChild(td); b.scrollTop = b.scrollHeight;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514', max_tokens:300, system:SYSTEM, messages:history})
+    });
+    const d = await res.json();
+    const reply = d.content?.map(x=>x.text||'').join('') || 'Rejoignez-nous maintenant sur WhatsApp ! 💬 wa.me/50948111475';
+    history.push({role:'assistant', content:reply});
+    td.remove(); conv.push({r:'ai', t:reply}); renderChat();
+  } catch(e) {
+    td.remove();
+    conv.push({r:'ai', t:'Contactez-nous directement sur WhatsApp pour commencer ! 👉 wa.me/50948111475 💬'});
+    renderChat();
+  }
+}
+document.getElementById('chat-in').addEventListener('keydown', e => { if(e.key==='Enter') sendMsg(); });
+</script>
+</body>
+</html>
